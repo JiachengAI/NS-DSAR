@@ -163,3 +163,92 @@ Restoration performance is evaluated using the following metrics:
 
 Higher PSNR and SSIM values and lower LPIPS values indicate better restoration fidelity.
 
+## Method Overview
+
+## Method Overview
+
+<p align="center">
+  <img src="figures/fig1.png" width="100%">
+</p>
+
+**Figure 1. Overview of the proposed NS-DSAR framework.**
+
+NS-DSAR integrates a pretrained diffusion model with measurement-consistent null-space regularization. Pixel responses and local standard deviations are combined to construct spatially adaptive edge weights. The regularization gradient is evaluated after measurement projection, and its null-space component is used to refine the image estimate before reverse diffusion sampling.
+
+## Visual Results
+
+### Compressed Sensing (25% Sampling Rate)
+
+
+## Method Overview
+
+<p align="center">
+  <img src="figures/fig1.png" width="100%">
+</p>
+
+**Figure 1. Overview of the proposed NS-DSAR framework.**
+
+NS-DSAR integrates a pretrained diffusion model with measurement-consistent null-space regularization. Pixel responses and local standard deviations are combined to construct spatially adaptive edge weights. The regularization gradient is evaluated after measurement projection, and its null-space component is used to refine the image estimate before reverse diffusion sampling.
+
+## Visual Results
+
+### Compressed Sensing (25% Sampling Rate)
+
+<p align="center">
+  <img src="figures/fig2.png" width="100%">
+</p>
+
+**Figure 2. Qualitative comparison of compressed sensing reconstruction on HRSID at a sampling rate of 25%.**
+
+Compared with existing zero-shot restoration methods, NS-DSAR better preserves local scattering structures, ship contours, and coastal textures in the illustrated examples. The enlarged regions highlight differences in structural reconstruction and fine-detail preservation.
+
+### Anisotropic Deblurring
+<img width="1481" height="742" alt="fig3" src="https://github.com/user-attachments/assets/7f51e5eb-70b3-4e59-9222-002bd7692421" />
+
+
+**Figure 3. Qualitative comparison of anisotropic deblurring on SSDD.**
+
+NS-DSAR recovers ship structures and local scattering details while reducing directional blur. The enlarged regions illustrate its ability to preserve ship boundaries and internal scattering patterns without excessive smoothing.
+
+
+**Figure 2. Qualitative comparison of compressed sensing reconstruction on HRSID at a sampling rate of 25%.**
+
+Compared with existing zero-shot restoration methods, NS-DSAR better preserves local scattering structures, ship contours, and coastal textures in the illustrated examples. The enlarged regions highlight differences in structural reconstruction and fine-detail preservation.
+
+### Anisotropic Deblurring
+
+<p align="center">
+  <img src="figures/fig3.png" width="100%">
+</p>
+
+**Figure 3. Qualitative comparison of anisotropic deblurring on SSDD.**
+
+NS-DSAR recovers ship structures and local scattering details while reducing directional blur. The enlarged regions illustrate its ability to preserve ship boundaries and internal scattering patterns without excessive smoothing.
+
+
+**Figure 1. Overview of the proposed NS-DSAR framework.**
+
+NS-DSAR integrates a pretrained diffusion model with measurement-consistent null-space regularization. Pixel responses and local standard deviations are combined to construct spatially adaptive edge weights. The regularization gradient is evaluated after measurement projection, and its null-space component is used to refine the image estimate before reverse diffusion sampling.
+
+## Visual Results
+
+### Compressed Sensing (25% Sampling Rate)
+
+<p align="center">
+  <img src="figures/fig2.png" width="100%">
+</p>
+
+**Figure 2. Qualitative comparison of compressed sensing reconstruction on HRSID at a sampling rate of 25%.**
+
+Compared with existing zero-shot restoration methods, NS-DSAR better preserves local scattering structures, ship contours, and coastal textures in the illustrated examples. The enlarged regions highlight differences in structural reconstruction and fine-detail preservation.
+
+### Anisotropic Deblurring
+
+<p align="center">
+  <img src="figures/fig3.png" width="100%">
+</p>
+
+**Figure 3. Qualitative comparison of anisotropic deblurring on SSDD.**
+
+NS-DSAR recovers ship structures and local scattering details while reducing directional blur. The enlarged regions illustrate its ability to preserve ship boundaries and internal scattering patterns without excessive smoothing.
+
