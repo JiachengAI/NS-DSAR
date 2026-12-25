@@ -176,7 +176,8 @@ NS-DSAR integrates a pretrained diffusion model with measurement-consistent null
 
 ### Compressed Sensing (25% Sampling Rate)
 
-<img width="1288" height="751" alt="fig1" src="https://github.com/user-attachments/assets/bad437ac-f27f-4aab-92ad-12f1c841cd8c" />
+<img width="1481" height="723" alt="fig2" src="https://github.com/user-attachments/assets/4e548571-da05-48a1-a58f-83884514d72a" />
+
 
 
 **Figure 2. Qualitative comparison of compressed sensing reconstruction on HRSID at a sampling rate of 25%.**
