@@ -3,43 +3,43 @@
 
 **Zero-Shot SAR Image Restoration via Measurement-Consistent Null-Space Dual-Statistics Regularization**
 
-## 方法简介
+## Overview
 
-NS-DSAR 是一种基于观测一致性与零空间双统计自适应正则化的零样本 SAR 图像恢复方法。
+NS-DSAR is a zero-shot synthetic aperture radar (SAR) image restoration method based on measurement consistency and null-space dual-statistics adaptive regularization.
 
-该方法利用预训练扩散模型作为图像先验，根据像素响应与局部标准差构建双统计空间权重，在观测一致性校正后计算正则梯度，并沿退化算子的零空间进行修正，在保持观测一致性的条件下改善图像恢复精度。整个恢复过程无需使用 SAR 数据重新训练或微调扩散模型。
+The method employs a pretrained diffusion model as the image prior and constructs spatially adaptive weights from pixel responses and local standard deviations. The regularization gradient is evaluated after measurement projection, and its null-space component is used to correct the image estimate while preserving measurement consistency under the exact-pseudoinverse assumption. No SAR-specific training or fine-tuning is required.
 
-本项目支持以下图像恢复任务：
+The following image restoration tasks are supported:
 
-- 压缩感知（Compressed Sensing）
-- 各向异性去模糊（Anisotropic Deblurring）
-- 高斯去模糊（Gaussian Deblurring）
+- Compressed Sensing
+- Anisotropic Deblurring
+- Gaussian Deblurring
 
-## 预训练模型
+## Pretrained Model
 
-本项目采用 ImageNet 256 × 256 无条件扩散模型作为预训练先验。
+We use an unconditional diffusion model pretrained on ImageNet at a resolution of 256 × 256.
 
-请点击[下载预训练模型](https://openaipublic.blob.core.windows.net/diffusion/jul-2021/256x256_diffusion_uncond.pt)，并将下载后的模型放入：
+Download the [pretrained model](https://openaipublic.blob.core.windows.net/diffusion/jul-2021/256x256_diffusion_uncond.pt) and place it in the following directory:
 
 ```text
 exp/logs/imagenet/
 ```
 
-模型文件路径为：
+The complete model path should be:
 
 ```text
 exp/logs/imagenet/256x256_diffusion_uncond.pt
 ```
 
-## 数据集
+## Datasets
 
-本项目在 SSDD 和 HRSID 两个 SAR 舰船数据集上进行实验。请从以下链接下载原始数据集，并按照实验设置完成图像预处理。
+Experiments are conducted on two SAR ship detection datasets: SSDD and HRSID. Download the original datasets from the official repositories and preprocess the images according to the experimental settings.
 
 ### SSDD
 
-请从 [SSDD 官方仓库](https://github.com/TianwenZhang0825/Official-SSDD) 下载数据集。
+Download the dataset from the [official SSDD repository](https://github.com/TianwenZhang0825/Official-SSDD).
 
-将预处理后的测试图像放入：
+Place the preprocessed test images in:
 
 ```text
 SSDD_100/
@@ -47,17 +47,17 @@ SSDD_100/
 
 ### HRSID
 
-请从 [HRSID 官方仓库](https://github.com/chaozhong2010/HRSID) 下载数据集。
+Download the dataset from the [official HRSID repository](https://github.com/chaozhong2010/HRSID).
 
-将预处理后的测试图像放入：
+Place the preprocessed test images in:
 
 ```text
 HRSID_100/
 ```
 
-本项目实验中将输入图像统一处理为 256 × 256，并分别选取 100 幅图像进行测试。复现论文结果时，应使用与论文实验一致的测试图像及预处理方式。
+For each dataset, 100 images are selected and resized to 256 × 256 pixels. To reproduce the reported results, use the same test images and preprocessing procedures as those employed in the paper.
 
-## 项目结构
+## Project Structure
 
 ```text
 NS-DSAR/
@@ -77,12 +77,15 @@ NS-DSAR/
 ├── SSDD_100/
 ├── HRSID_100/
 ├── main.py
+├── evaluation.sh
 └── README.md
 ```
 
-## 实验运行
+## Experiments
 
-### 1. 压缩感知（25%采样率）
+Use `--NS-DSAR` to activate the proposed method. All commands should be executed from the project root directory.
+
+### 1. Compressed Sensing (25% Sampling Rate)
 
 #### SSDD
 
@@ -96,7 +99,7 @@ python main.py --ni --config imagenet_256.yml --path_y ./SSDD_100 --eta 0.85 --d
 python main.py --ni --config imagenet_256.yml --path_y ./HRSID_100 --eta 0.85 --deg "cs_blockbased" --deg_scale 0.25 --sigma_y 0. --seed 1234 -i HRSID_CS25_NSDSAR --NS-DSAR
 ```
 
-### 2. 各向异性去模糊
+### 2. Anisotropic Deblurring
 
 #### SSDD
 
@@ -110,7 +113,7 @@ python main.py --ni --config imagenet_256.yml --path_y ./SSDD_100 --eta 0.85 --d
 python main.py --ni --config imagenet_256.yml --path_y ./HRSID_100 --eta 0.85 --deg "deblur_aniso" --sigma_y 0. --seed 1234 -i HRSID_DeblurAniso_NSDSAR --NS-DSAR
 ```
 
-### 3. 高斯去模糊
+### 3. Gaussian Deblurring
 
 #### SSDD
 
@@ -124,7 +127,7 @@ python main.py --ni --config imagenet_256.yml --path_y ./SSDD_100 --eta 0.85 --d
 python main.py --ni --config imagenet_256.yml --path_y ./HRSID_100 --eta 0.85 --deg "deblur_gauss" --sigma_y 0. --seed 1234 -i HRSID_DeblurGauss_NSDSAR --NS-DSAR
 ```
 
-## 默认参数
+## Default Parameters
 
 | Parameter | Symbol | Value |
 | :--- | :---: | :---: |
@@ -138,28 +141,25 @@ python main.py --ni --config imagenet_256.yml --path_y ./HRSID_100 --eta 0.85 --
 | Sampling steps | S | 100 |
 | Random seed | — | 1234 |
 
-论文主实验采用 100 步反向扩散采样，不启用时间回跳。请确保配置文件 `configs/imagenet_256.yml` 中的设置与论文保持一致。
+All main experiments use 100 reverse diffusion sampling steps without time travel. Ensure that the settings in `configs/imagenet_256.yml` are consistent with those reported in the paper.
 
-## 实验环境
+## Experimental Environment
 
-本项目基于 PyTorch 实现，论文主实验在 NVIDIA GeForce RTX 4090 GPU 上完成。
+NS-DSAR is implemented in PyTorch. The main experiments were conducted on an NVIDIA GeForce RTX 4090 GPU.
 
-## 实验结果
+## Results
 
-恢复后的 SAR 图像及评价结果保存在：
+All reconstructed SAR images and evaluation results are saved in the following directory:
 
 ```text
 exp/image_samples/
 ```
 
-采用 PSNR、SSIM 和 LPIPS 等指标评价图像恢复性能。
+Restoration performance is evaluated using the following metrics:
 
-## Acknowledgements
+- Peak Signal-to-Noise Ratio (PSNR)
+- Structural Similarity Index Measure (SSIM)
+- Learned Perceptual Image Patch Similarity (LPIPS)
 
-This work builds upon pretrained diffusion models,
-DDNM, and Equivariant Sampling (EquS).
-
-We thank the authors of these methods and the
-contributors of the SSDD and HRSID datasets for
-making their work publicly available.
+Higher PSNR and SSIM values and lower LPIPS values indicate better restoration fidelity.
 
