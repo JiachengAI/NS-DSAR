@@ -287,7 +287,7 @@ The best PSNR, SSIM, and LPIPS results are highlighted in bold.
 | HRSID | Gaussian Deblurring | 44.81 | **46.29** | +1.48 |
 | **Average** | — | — | — | **+1.59** |
 
-NS-DSAR achieves the highest PSNR and SSIM and the lowest LPIPS among the compared methods across all six experimental settings. Compared with EquS, NS-DSAR improves PSNR by an average of 1.59 dB, with an average SSIM gain of 0.026 and an average LPIPS reduction of 0.025.
+NS-DSAR achieves an average PSNR improvement of 1.59 dB over EquS across the six experimental settings, demonstrating its effectiveness in SAR image restoration.
 
 ENL is reported as a complementary measure of intensity fluctuations and is interpreted alongside the full-reference metrics.
 
