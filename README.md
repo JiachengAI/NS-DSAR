@@ -193,5 +193,103 @@ Compared with existing zero-shot restoration methods, NS-DSAR better preserves l
 
 NS-DSAR recovers ship structures and local scattering details while reducing directional blur. The enlarged regions illustrate its ability to preserve ship boundaries and internal scattering patterns without excessive smoothing.
 
+## Quantitative Results
+
+Quantitative comparisons are conducted on the SSDD and HRSID datasets for three image restoration tasks: compressed sensing at a 25% sampling rate, anisotropic deblurring, and Gaussian deblurring. Each experiment is evaluated on 100 SAR images.
+
+The best PSNR, SSIM, and LPIPS results are highlighted in bold.
+
+### 1. Quantitative Results on SSDD
+
+#### Compressed Sensing (25% Sampling Rate)
+
+| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | ENL |
+| :--- | ---: | ---: | ---: | ---: |
+| Pseudoinverse | 17.51 | 0.329 | 0.427 | 0.181 |
+| DPS | 23.33 | 0.519 | 0.574 | 26.471 |
+| DAPS | 27.12 | 0.651 | 0.392 | 4.942 |
+| DDRM | 28.43 | 0.706 | 0.349 | 4.425 |
+| DDNM | 28.44 | 0.688 | 0.342 | 3.692 |
+| EquS | 29.59 | 0.741 | 0.315 | 4.841 |
+| **NS-DSAR (Ours)** | **31.55** | **0.812** | **0.237** | 5.520 |
+
+#### Anisotropic Deblurring
+
+| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | ENL |
+| :--- | ---: | ---: | ---: | ---: |
+| Pseudoinverse | 23.57 | 0.559 | 0.480 | 2.640 |
+| DPS | 23.04 | 0.521 | 0.581 | 14.590 |
+| DAPS | 29.00 | 0.730 | 0.391 | 5.161 |
+| DDRM | 40.20 | 0.957 | 0.066 | 3.762 |
+| DDNM | 39.63 | 0.949 | 0.072 | 3.640 |
+| EquS | 40.47 | 0.959 | 0.063 | 3.798 |
+| **NS-DSAR (Ours)** | **42.03** | **0.971** | **0.052** | 4.007 |
+
+#### Gaussian Deblurring
+
+| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | ENL |
+| :--- | ---: | ---: | ---: | ---: |
+| Pseudoinverse | 25.02 | 0.694 | 0.403 | 2.981 |
+| DPS | 23.28 | 0.521 | 0.578 | 17.070 |
+| DAPS | 29.41 | 0.751 | 0.366 | 5.265 |
+| DDRM | 44.38 | 0.977 | 0.039 | 3.777 |
+| DDNM | 43.74 | 0.973 | 0.044 | 3.716 |
+| EquS | 44.47 | 0.978 | 0.038 | 3.797 |
+| **NS-DSAR (Ours)** | **45.99** | **0.985** | **0.030** | 3.907 |
+
+### 2. Quantitative Results on HRSID
+
+#### Compressed Sensing (25% Sampling Rate)
+
+| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | ENL |
+| :--- | ---: | ---: | ---: | ---: |
+| Pseudoinverse | 19.70 | 0.232 | 0.419 | 0.273 |
+| DPS | 26.73 | 0.641 | 0.563 | 45.931 |
+| DAPS | 29.63 | 0.728 | 0.355 | 17.881 |
+| DDRM | 31.51 | 0.781 | 0.314 | 18.593 |
+| DDNM | 31.32 | 0.767 | 0.271 | 15.763 |
+| EquS | 32.43 | 0.817 | 0.252 | 19.289 |
+| **NS-DSAR (Ours)** | **34.01** | **0.871** | **0.218** | 20.698 |
+
+#### Anisotropic Deblurring
+
+| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | ENL |
+| :--- | ---: | ---: | ---: | ---: |
+| Pseudoinverse | 26.11 | 0.646 | 0.428 | 7.656 |
+| DPS | 26.22 | 0.639 | 0.574 | 19.384 |
+| DAPS | 30.41 | 0.766 | 0.315 | 10.584 |
+| DDRM | 41.17 | 0.968 | 0.070 | 12.854 |
+| DDNM | 40.23 | 0.961 | 0.078 | 12.415 |
+| EquS | 41.26 | 0.970 | 0.067 | 12.829 |
+| **NS-DSAR (Ours)** | **42.72** | **0.978** | **0.057** | 13.135 |
+
+#### Gaussian Deblurring
+
+| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | ENL |
+| :--- | ---: | ---: | ---: | ---: |
+| Pseudoinverse | 28.14 | 0.774 | 0.362 | 9.494 |
+| DPS | 26.50 | 0.640 | 0.570 | 22.798 |
+| DAPS | 30.90 | 0.789 | 0.294 | 11.082 |
+| DDRM | 44.80 | 0.984 | 0.040 | 12.448 |
+| DDNM | 43.85 | 0.980 | 0.047 | 12.243 |
+| EquS | 44.81 | 0.984 | 0.040 | 12.446 |
+| **NS-DSAR (Ours)** | **46.29** | **0.989** | **0.032** | 12.586 |
+
+### 3. Performance Improvements over EquS
+
+| Dataset | Restoration Task | EquS (dB) | NS-DSAR (dB) | PSNR Gain |
+| :--- | :--- | ---: | ---: | ---: |
+| SSDD | Compressed Sensing | 29.59 | **31.55** | +1.96 |
+| SSDD | Anisotropic Deblurring | 40.47 | **42.03** | +1.56 |
+| SSDD | Gaussian Deblurring | 44.47 | **45.99** | +1.52 |
+| HRSID | Compressed Sensing | 32.43 | **34.01** | +1.58 |
+| HRSID | Anisotropic Deblurring | 41.26 | **42.72** | +1.46 |
+| HRSID | Gaussian Deblurring | 44.81 | **46.29** | +1.48 |
+| **Average** | — | — | — | **+1.59** |
+
+NS-DSAR achieves the highest PSNR and SSIM and the lowest LPIPS among the compared methods across all six experimental settings. Compared with EquS, NS-DSAR improves PSNR by an average of 1.59 dB, with an average SSIM gain of 0.026 and an average LPIPS reduction of 0.025.
+
+ENL is reported as a complementary measure of intensity fluctuations and is interpreted alongside the full-reference metrics.
+
 
 
